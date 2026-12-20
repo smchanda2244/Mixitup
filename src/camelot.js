@@ -32,3 +32,20 @@ export function keyCompat(a, b) {
   if (!sameLetter && (steps === 1 || steps === 11)) return { score: 0.4, label: "diagonal move" };
   return { score: 0, label: "clashing keys" };
 }
+
+const MAJOR = { B: "1B", "F#": "2B", Gb: "2B", Db: "3B", "C#": "3B", Ab: "4B", "G#": "4B", Eb: "5B", "D#": "5B", Bb: "6B", "A#": "6B", F: "7B", C: "8B", G: "9B", D: "10B", A: "11B", E: "12B" };
+const MINOR = { "G#": "1A", Ab: "1A", "D#": "2A", Eb: "2A", "A#": "3A", Bb: "3A", F: "4A", C: "5A", G: "6A", D: "7A", A: "8A", E: "9A", B: "10A", "F#": "11A", Gb: "11A", "C#": "12A", Db: "12A" };
+
+/**
+ * Convert a key name like "Em", "F#m", "Bb", "C minor" to Camelot ("9A").
+ * Returns null if it can't be parsed.
+ */
+export function keyNameToCamelot(name) {
+  if (!name) return null;
+  const s = String(name).trim().replace(/♯/g, "#").replace(/♭/g, "b");
+  const m = /^([A-Ga-g])([#b]?)\s*(m|min|minor|maj|major)?$/.exec(s);
+  if (!m) return null;
+  const root = m[1].toUpperCase() + m[2];
+  const minor = m[3] && /^m(in|inor)?$/.test(m[3]) && m[3] !== "maj" && m[3] !== "major";
+  return (minor ? MINOR : MAJOR)[root] ?? null;
+}

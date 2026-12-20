@@ -46,3 +46,16 @@ test("rank excludes the current track and already-used ones", () => {
   const r = rank(from, [from, t2, t3], { exclude: new Set([2]) });
   assert.deepEqual(r.map((x) => x.track.id), [3]);
 });
+
+import { keyNameToCamelot } from "../src/camelot.js";
+
+test("keyNameToCamelot converts common key names", () => {
+  assert.equal(keyNameToCamelot("Am"), "8A");
+  assert.equal(keyNameToCamelot("C"), "8B");
+  assert.equal(keyNameToCamelot("F#m"), "11A");
+  assert.equal(keyNameToCamelot("Bb"), "6B");
+  assert.equal(keyNameToCamelot("E♭ minor"), "2A");
+  assert.equal(keyNameToCamelot("D major"), "10B");
+  assert.equal(keyNameToCamelot("H"), null);
+  assert.equal(keyNameToCamelot(""), null);
+});

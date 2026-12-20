@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "data": "node scripts/gen-sample-data.js",
+    "coverage": "node scripts/coverage-test.js",
     "test": "node --test test/*.test.js",
     "start": "python3 -m http.server 8080"
   }
