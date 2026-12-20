@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mixitup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mixitup</h1>
+      <p class="tag">Pick a song. Pick what blends next. End up with a set.</p>
+      <p class="note">Demo data is fictional placeholder tracks.</p>
+    </header>
+
+    <section id="setup" class="card">
+      <label>Start with a song
+        <input id="search" type="search" placeholder="Search title or artist..." autocomplete="off" />
+      </label>
+      <div id="search-results" class="list"></div>
+      <div class="row">
+        <button id="random" type="button">Random start</button>
+        <label>Energy arc
+          <select id="arc">
+            <option value="steady">Steady</option>
+            <option value="build">Build up</option>
+            <option value="cool">Cool down</option>
+          </select>
+        </label>
+        <label>Set length
+          <input id="length" type="number" min="3" max="30" value="8" />
+        </label>
+      </div>
+    </section>
+
+    <section id="chain-section" class="card" hidden>
+      <h2>Your set <span id="progress"></span></h2>
+      <ol id="chain"></ol>
+      <div class="row">
+        <button id="undo" type="button">Undo last</button>
+        <button id="restart" type="button">Start over</button>
+        <button id="copy-link" type="button">Copy share link</button>
+        <button id="copy-text" type="button">Copy tracklist</button>
+        <button id="download-csv" type="button">Download CSV</button>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="options-section" class="card" hidden>
+      <h2>Pick what plays next</h2>
+      <div id="options" class="list"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
