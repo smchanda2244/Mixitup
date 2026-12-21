@@ -29,14 +29,14 @@ Scope decisions already made:
   Spotify playlist export is at most an optional extra.
 - Candidate key/BPM sources are compared in `docs/DATA_SOURCES.md` (GetSongBPM, ReccoBeats, Deezer,
   Essentia, AcousticBrainz). GetSongBPM requires a backlink to them and its docs are silent on caching.
-- **Coverage has NOT been measured.** The cloud sandbox blocked those hosts. `npm run coverage` must be
-  run on a machine with internet. `scripts/coverage-test.js` was written from docs and never run against the
-  live APIs, so endpoint or field names may need fixes.
+- **Coverage measured Dec 20, 2026** (40 songs, BPM + key): ReccoBeats 40, AcousticBrainz 38, Deezer 0 (BPM only).
+  ReccoBeats is looked up by ISRC from Deezer search, no Spotify needed. GetSongBPM is untested (needs a key).
+- **Key accuracy is NOT verified.** ReccoBeats and AcousticBrainz gave the same key for only 9 of 37 songs.
 - Real automixing (beat-matching, EQ blends) needs audio access, which streaming services don't allow.
   The plan is "plan only" transition recipes first; real audio blending would use user-owned or royalty-free files.
 
 ## Next steps (in order)
-1. Run `npm run coverage` locally (optionally with `GETSONGBPM_KEY`), fix the script if needed, and pick a source.
+1. Check ReccoBeats keys against trusted values (and optionally test GetSongBPM with a key), then pick a source.
 2. Replace the placeholder dataset with real tracks (Camelot keys via `keyNameToCamelot`). If coverage is
    poor, use a small curated catalog in 1-2 genres with verified values.
 3. Tune scoring: following the top option every time made energy drift down even on the "steady" arc.
